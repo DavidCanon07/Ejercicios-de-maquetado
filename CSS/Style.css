@@ -1,0 +1,177 @@
+/*  Variables de paleta  */
+:root {
+    --color-fondo: #f5f7f8;
+    --color-superficie: #ffffff;
+    --color-primario: #2b6777;
+    --color-secundario: #52ab98;
+    --color-acento: #c8d8e4;
+    --color-texto: #333333;
+    --color-texto-claro: #6b7280;
+    --color-borde: #dfe6e9;
+}
+
+/*  Reset ligero y tipografía base  */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+h1, h2, h3 {
+    line-height: 1.2;
+}
+
+a {
+    color: var(--color-primario);
+    text-decoration: none;
+}
+
+/*  Header  */
+header {
+    background-color: var(--color-primario);
+    color: var(--color-superficie);
+    padding: 40px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 8px 0;
+    font-size: 2rem;
+}
+
+header p {
+    margin: 0;
+    color: var(--color-acento);
+}
+
+/*  Navegación (Flexbox)  */
+nav {
+    background-color: var(--color-superficie);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 16px 20px;
+}
+
+nav a {
+    color: var(--color-texto);
+    font-weight: bold;
+    padding: 4px 8px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+nav a:hover {
+    color: var(--color-primario);
+    border-color: var(--color-secundario);
+}
+
+/*  Main y secciones  */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+main section {
+    margin: 48px 0;
+}
+
+main h2 {
+    color: var(--color-primario);
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--color-secundario);
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+#sobre-mi p,
+#contacto p {
+    color: var(--color-texto-claro);
+    max-width: 700px;
+}
+
+/*  Grid de proyectos (CSS Grid, 3 columnas en escritorio)  */
+.grid-proyectos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.tarjeta {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.tarjeta h3 {
+    margin-top: 0;
+    color: var(--color-primario);
+}
+
+.tarjeta p {
+    color: var(--color-texto-claro);
+}
+
+.enlace-proyecto {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--color-secundario);
+    font-weight: bold;
+    border-bottom: 2px solid var(--color-secundario);
+}
+
+.enlace-proyecto:hover {
+    color: var(--color-primario);
+    border-color: var(--color-primario);
+}
+
+/*  Footer  */
+footer {
+    background-color: var(--color-primario);
+    color: var(--color-acento);
+    text-align: center;
+    padding: 24px 20px;
+    margin-top: 48px;
+    font-size: 0.9rem;
+}
+
+footer p {
+    margin: 4px 0;
+}
+
+/*  Media Queries (desktop-first)  */
+
+/* Tablet: 768px - 1023px -> 2 columnas */
+@media (max-width: 1023px) {
+    .grid-proyectos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Móvil: < 768px -> 1 columna, nav apilado */
+@media (max-width: 767px) {
+    .grid-proyectos {
+        grid-template-columns: 1fr;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+}
